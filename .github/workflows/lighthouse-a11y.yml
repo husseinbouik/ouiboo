@@ -131,7 +131,7 @@ jobs:
       - name: Run Lighthouse CI
         if: github.event_name != 'pull_request' || steps.changes.outputs.frontend == 'true'
         continue-on-error: true
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@v13
         with:
           urls: |
             http://localhost:3001/
