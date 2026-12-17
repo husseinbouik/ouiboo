@@ -22,6 +22,7 @@ import { serializeDuplicateCreditFlag } from '../bookings/bookings.service';
 import { effectiveInsuranceStatus, effectiveLicenceStatus, getAgencyActivationBlock, sellerBlockMissingFields } from '../common/agency-licence.util';
 import { derivePublicMediaUrl } from '../upload/media-url.util';
 import type { AuthenticatedRequest } from '../auth/authenticated-request';
+import { env } from '../config/env';
 
 const parseEnumQuery = <T extends string>(value: string | undefined, allowedValues: readonly T[]) => {
     if (!value) {
@@ -169,7 +170,7 @@ export class AdminQueryService {
             }),
             this.db.paymentProof.count({ where }),
         ]);
-        const apiUrl = (process.env.API_URL || 'http://localhost:3000/api/v1').replace(/\/$/, '');
+        const apiUrl = (env.API_URL || 'http://localhost:3000/api/v1').replace(/\/$/, '');
 
         const data = proofs.map((proof) => ({
             ...proof,
@@ -528,7 +529,7 @@ export class AdminQueryService {
         @Request() req: AuthenticatedRequest,
         @Body('days') days?: number,
     ) {
-        const parsedDays = Number(days ?? process.env.AUDIT_LOG_RETENTION_DAYS);
+        const parsedDays = Number(days ?? env.AUDIT_LOG_RETENTION_DAYS);
         if (!Number.isFinite(parsedDays) || parsedDays < 1) {
             throw new BadRequestException('Retention days must be a positive number.');
         }
