@@ -10,7 +10,7 @@
   "main": "./index.ts",
   "name": "@ouiboo/session",
   "peerDependencies": {
-    "next": "16.4.6"
+    "next": "16.5.2"
   },
   "private": true,
   "scripts": {
